@@ -73,7 +73,7 @@ Master write 동작에서는 SDA를 통해 수신한 8비트 데이터를 `rx_da
 | `0x00` | Control | `[0]=START`, `[1]=WRITE`, `[2]=READ`, `[3]=STOP`, `[4]=NACK` |
 | `0x04` | TX Data | `[7:0]=tx_data` |
 | `0x08` | Status/RX | `[0]=busy`, `[1]=done`, `[2]=ack_out`, `[15:8]=rx_data` |
-| `0x0C` | Register 3 | AXI register |
+| `0x0C` | Reserved | - |
 
 `AXI4_I2C/src/main.c`에서 Slave address `0x60`, `0x61`에 대한 byte read/write 함수를 구현함. UART 입력으로 Slave를 선택하고 7-Segment Display 데이터 write, switch 데이터 read 및 display clear 동작을 수행함.
 
