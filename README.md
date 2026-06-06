@@ -4,7 +4,7 @@
 
 SystemVerilog로 구현한 I2C Master/Slave. 기본 I2C RTL과 AXI4-Lite 기반 I2C Master를 포함하며, byte 단위의 read/write, ACK/NACK, repeated START 및 STOP 동작을 지원함.
 
-기본 I2C 설계는 Master와 Slave 간 통신 구조로 구성함. AXI4-Lite 설계는 프로세서에서 레지스터를 통해 I2C 명령과 송수신 데이터를 제어할 수 있도록 구성함.
+기본 I2C 설계는 Master와 Slave 간 통신 구조로 구성함. AXI4-Lite 설계는 MicroBlaze CPU에서 레지스터를 통해 I2C 명령과 송수신 데이터를 제어할 수 있도록 구성함.
 
 ## Specifications
 
@@ -17,6 +17,7 @@ SystemVerilog로 구현한 I2C Master/Slave. 기본 I2C RTL과 AXI4-Lite 기반 
 - Open-drain SDA 제어
 - 100 MHz 시스템 클럭 기준 100 kHz SCL 생성
 - AXI4-Lite 기반 I2C Master 제어
+- MicroBlaze 기반 bare-metal C application
 - UVM 기반 기능 검증
 - I2C Slave 7-Segment Display 출력 모듈
 
@@ -162,7 +163,7 @@ RTL simulation과 UVM 검증 이후 FPGA 보드에서 기본 I2C Master/Slave와
 
 `demo_i2c_slave_fnd`는 Slave Address `0x60`과 `0x61`에 대응하는 두 개의 I2C Slave를 구성함. 각 Slave는 Master로부터 수신한 8비트 데이터를 7-Segment Display에 표시하고, Slave 측 switch 값을 Read 응답 데이터로 반환함.
 
-UART terminal에서 명령과 송신 문자를 입력하고, Vitis application에서 AXI4-Lite I2C register를 제어함.
+MicroBlaze CPU에서 Vitis bare-metal application을 실행함. UART terminal에서 명령과 송신 문자를 입력하고 AXI4-Lite I2C register를 제어함.
 
 | 테스트 항목 | 확인 내용 | 결과 |
 | --- | --- | --- |
