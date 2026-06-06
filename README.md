@@ -2,7 +2,7 @@
 
 ## Overview
 
-SystemVerilog로 구현한 I2C Master/Slave 설계임. 기본 I2C RTL과 AXI4-Lite 기반 I2C Master를 포함하며, byte 단위의 read/write, ACK/NACK, repeated START 및 STOP 동작을 지원함.
+SystemVerilog로 구현한 I2C Master/Slave. 기본 I2C RTL과 AXI4-Lite 기반 I2C Master를 포함하며, byte 단위의 read/write, ACK/NACK, repeated START 및 STOP 동작을 지원함.
 
 기본 I2C 설계는 Master와 Slave 간 통신 구조로 구성함. AXI4-Lite 설계는 프로세서에서 레지스터를 통해 I2C 명령과 송수신 데이터를 제어할 수 있도록 구성함.
 
