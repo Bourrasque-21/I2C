@@ -769,4 +769,9 @@ module tb_i2c_master;
         #300ms;
         `uvm_fatal("TB_TIMEOUT", "Simulation timeout")
     end
+
+    initial begin
+        $fsdbDumpfile("novas.fsdb");
+        $fsdbDumpvars(0, tb_i2c_master, "+all");
+    end
 endmodule

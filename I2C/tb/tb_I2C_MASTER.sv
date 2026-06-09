@@ -394,7 +394,7 @@ class i2c_top_sequence extends uvm_sequence #(i2c_top_seq_item);
     task body();
         i2c_top_seq_item tr;
 
-        repeat (100) begin
+        repeat (1000) begin
             tr = i2c_top_seq_item::type_id::create("rand_write_tr");
             start_item(tr);
             if (!tr.randomize() with {op == 1'b0;}) begin
@@ -416,7 +416,7 @@ class i2c_top_read_sequence extends i2c_top_sequence;
     task body();
         i2c_top_seq_item tr;
 
-        repeat (100) begin
+        repeat (1000) begin
             tr = i2c_top_seq_item::type_id::create("rand_read_tr");
             start_item(tr);
             if (!tr.randomize() with {op == 1'b1;}) begin
@@ -438,7 +438,7 @@ class i2c_top_random_rw_sequence extends i2c_top_sequence;
     task body();
         i2c_top_seq_item tr;
 
-        repeat (100) begin
+        repeat (1000) begin
             tr = i2c_top_seq_item::type_id::create("rand_rw_tr");
             start_item(tr);
             if (!tr.randomize()) begin
@@ -554,5 +554,10 @@ module tb_I2C_MASTER;
     initial begin
         uvm_config_db#(virtual i2c_top_if)::set(null, "*", "vif", vif);
         run_test("i2c_top_test");
+    end
+
+    initial begin
+        $fsdbDumpfile("novas.fsdb");
+        $fsdbDumpvars(0, tb_I2C_MASTER, "+all");
     end
 endmodule

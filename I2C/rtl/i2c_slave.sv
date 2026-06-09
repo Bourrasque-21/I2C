@@ -1,6 +1,8 @@
 `timescale 1ns / 1ps
 
-module I2C_Slave (
+module I2C_Slave #(
+    parameter logic [6:0] SLAVE_ADDR = 7'h60
+) (
     input logic clk,
     input logic rst,
 
@@ -18,7 +20,9 @@ module I2C_Slave (
     assign sda_i = sda;
     assign sda   = sda_o ? 1'bz : 1'b0;
 
-    i2c_slave U_I2C_SLAVE (
+    i2c_slave #(
+        .SLAVE_ADDR(SLAVE_ADDR)
+    ) U_I2C_SLAVE (
         .*,
         .sda_o(sda_o),
         .sda_i(sda_i)
@@ -27,7 +31,9 @@ module I2C_Slave (
 endmodule
 
 
-module i2c_slave (
+module i2c_slave #(
+    parameter logic [6:0] SLAVE_ADDR = 7'h60
+) (
     input logic clk,
     input logic rst,
 
@@ -74,7 +80,7 @@ module i2c_slave (
     assign scl_fall = ~scl_sync1 & scl_sync2;
     assign sda_rise = sda_sync1 & ~sda_sync2;
     assign sda_fall = ~sda_sync1 & sda_sync2;
-    assign addr_ok  = (7'h60 == rx_shift_reg[7:1]) ? 1'b1 : 1'b0;
+    assign addr_ok  = (SLAVE_ADDR == rx_shift_reg[7:1]) ? 1'b1 : 1'b0;
     assign is_read  = rx_shift_reg[0];
 
     always_ff @(posedge clk, posedge rst) begin
